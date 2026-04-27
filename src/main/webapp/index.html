@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>3-Tier App</title>
+</head>
+<body>
+
+<h2>Users List</h2>
+<button onclick="loadUsers()">Load Users</button>
+
+<div id="output"></div>
+
+<script>
+function loadUsers() {
+    const url = "http://apptier-alb-879248618.ap-south-1.elb.amazonaws.com/demo/UserServlet";
+    const output = document.getElementById("output");
+
+    fetch(url)
+        .then(res => {
+            // Log the status to be sure
+            console.log("Response Status:", res.status);
+            if (!res.ok) throw new Error('HTTP error! status: ' + res.status);
+            return res.text();
+        })
+        .then(data => {
+            console.log("Data received:", data); // Check this in the F12 Console
+            output.innerHTML = data;
+        })
+        .catch(err => {
+            console.error("Fetch error:", err);
+            output.innerHTML = "Error: " + err.message;
+        });
+}
+</script>
+
+
+</body>
+</html>
